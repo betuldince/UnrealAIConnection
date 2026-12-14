@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Keys and secrets: never commit them. Keep keys in files outside the repo (e.g. ~/.config/...).
+.env
+.env.*
+*.key
+*-key
+*_key
+*.pem
+secrets/
+keys/
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+desktop.ini
+Thumbs.db

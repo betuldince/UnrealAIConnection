@@ -1,0 +1,36 @@
+
+## 2. Before touching Unreal: make sure the server is running
+
+The server is in `C:\Users\bedin\UnrealAIConnection\` (file `server.py`).
+
+Start it (leave this terminal open the whole time Unreal is in Play mode):
+
+```bash
+cd C:\Users\bedin\UnrealAIConnection
+python -m uvicorn server:app --host 127.0.0.1 --port 8010
+```
+
+It is ready when it prints `Uvicorn running on http://127.0.0.1:8010`.
+
+Check that it works **outside Unreal** first (from another terminal).
+
+In **PowerShell** (the default Windows terminal). Do not use plain `curl` here, because in
+Windows PowerShell `curl` is a shortcut for `Invoke-WebRequest` and the `-H`/`-d` options fail:
+
+```powershell
+Invoke-RestMethod -Method Post -Uri http://127.0.0.1:8010/turn -ContentType "application/json" -Body '{"text": "Hello"}'
+```
+
+Or with the real curl program, from PowerShell:
+
+```powershell
+curl.exe -X POST http://127.0.0.1:8010/turn -H "Content-Type: application/json" -d '{\"text\": \"Hello\"}'
+```
+
+Expected: a reply such as `Hello! How can I assist you in the game?` (`Invoke-RestMethod` shows
+it under a `text` column, `curl.exe` shows the raw JSON `{"text":"..."}`).
+If this command fails, the problem is on the server side, so fix it before going further.
+Running this once also loads the model, so later requests from Unreal are fast.
+
+---
+,
