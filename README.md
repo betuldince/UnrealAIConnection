@@ -82,19 +82,26 @@ Invoke-RestMethod -Method Post -Uri http://127.0.0.1:8010/turn -ContentType "app
 calling this server through the VaRest plugin (the AgentChat plugin). The app does not use that route; its own chat
 panel replaces it.
 
-How to run the project in unreal
+## How to run the project in Unreal
 
-A. Talk to the character (every time you want to use it)
-Make sure Ollama is running. Its llama icon should be in the system tray, bottom right. If it isn't, open "Ollama" from the Start menu.
-Open PowerShell and paste this. Leave the window open.
-cd C:\Users\bedin\UnrealAIConnection; python -m uvicorn server:app --host 127.0.0.1 --port 8010
+Talk to the character (every time you want to use it):
 
-Wait until you see Application startup complete.
+1. Make sure Ollama is running. Its llama icon should be in the system tray, bottom right. If it isn't, open
+   "Ollama" from the Start menu.
+2. Open PowerShell and paste this. Leave the window open.
 
-Open a second PowerShell window and paste this:
-cd C:\Users\Public\smartbody; uv run app/run.py --local-config "$env:USERPROFILE\.config\gazetool\smartbody-config.local.json"
-When Unreal opens, type in the chat box at the bottom right and press Enter.
-When you're done, close the Unreal window, then press Ctrl+C in the first window.
+   ```powershell
+   cd C:\Users\Public\UnrealAIConnection; python -m uvicorn server:app --host 127.0.0.1 --port 8010
+   ```
 
+   Wait until you see `Application startup complete.`
+3. Open a second PowerShell window and paste this:
 
+   ```powershell
+   cd C:\Users\Public\smartbody; uv run app/run.py --local-config "$env:USERPROFILE\.config\gazetool\smartbody-config.local.json"
+   ```
 
+   The `--local-config` file is in each account's own home folder: an account that has none, or keeps its settings in
+   the app's `app/config.local.json`, leaves the `--local-config ...` part out.
+4. When Unreal opens, type in the chat box at the bottom right and press Enter.
+5. When you're done, close the Unreal window, then press Ctrl+C in the first window.
