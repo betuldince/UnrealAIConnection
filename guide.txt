@@ -1,12 +1,12 @@
 
 ## 2. Before touching Unreal: make sure the server is running
 
-The server is in `C:\Users\bedin\UnrealAIConnection\` (file `server.py`).
+The server is in `C:\Users\Public\UnrealAIConnection\` (file `server.py`).
 
 Start it (leave this terminal open the whole time Unreal is in Play mode):
 
 ```bash
-cd C:\Users\bedin\UnrealAIConnection
+cd C:\Users\Public\UnrealAIConnection
 python -m uvicorn server:app --host 127.0.0.1 --port 8010
 ```
 

@@ -22,7 +22,7 @@ ollama pull qwen3.5:9b
 Each time, start this server **before** the app, and leave its window open:
 
 ```powershell
-python -m uvicorn server:app --host 127.0.0.1 --port 8010
+cd C:\Users\Public\UnrealAIConnection; python -m uvicorn server:app --host 127.0.0.1 --port 8010
 ```
 
 It is ready when it prints `Application startup complete.` Then start the app (its own `docs/install.md`, section
@@ -33,6 +33,28 @@ Control** on, double-clicking it shows "Smart App Control blocked an app that ma
 blocks unsigned `.bat` files. Keep Smart App Control on and use the PowerShell command above instead.
 
 Port 8010 is used because Unreal Editor already listens on port 8000.
+
+## Using it from another account on this computer
+
+The folder is `C:\Users\Public\UnrealAIConnection`, so every account on the computer can open and run it. Each
+account sets up its own side once:
+
+1. **Python packages.** Packages are installed per account, so run `pip install -r requirements.txt` in this folder
+   from that account.
+2. **Ollama and the model.** Ollama is installed per account on Windows, and so are its models: install Ollama and
+   run `ollama pull qwen3.5:9b` from that account.
+3. **Git (only to commit or pull).** Git refuses a repository created by another account ("detected dubious
+   ownership"). Allow this one folder, once, from that account:
+
+   ```powershell
+   git config --global --add safe.directory C:/Users/Public/UnrealAIConnection
+   ```
+
+   Commits and pushes go to whichever GitHub account that person signs in with, so they need write access to the
+   repository on GitHub (Settings > Collaborators).
+
+Only one copy of the server can run at a time on port 8010; if two people are signed in at once, the second start
+fails with "address already in use".
 
 The system prompt (`SYSTEM_PROMPT` in `server.py`) is read once at startup. After changing it, restart the server,
 or add `--reload` to the command so it restarts whenever `server.py` is saved. A restart also clears the
